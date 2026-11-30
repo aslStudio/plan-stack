@@ -1,0 +1,89 @@
+@use 'sass:map';
+
+$styles: (
+    'display': (
+        'font-size': 28px,
+        'line-height': 34px,
+        'font-weight': 700,
+        'letter-spacing': -0.03em
+    ),
+    'title-lg': (
+        'font-size': 20px,
+        'line-height': 26px,
+        'font-weight': 700,
+        'letter-spacing': -0.02em
+    ),
+    'title': (
+        'font-size': 15px,
+        'line-height': 20px,
+        'font-weight': 600,
+        'letter-spacing': -0.01em
+    ),
+    'heading': (
+        'font-size': 14px,
+        'line-height': 20px,
+        'font-weight': 600
+    ),
+    'stat': (
+        'font-size': 22px,
+        'line-height': 28px,
+        'font-weight': 700,
+        'letter-spacing': -0.02em
+    ),
+    'body-strong': (
+        'font-size': 13px,
+        'line-height': 19px,
+        'font-weight': 600
+    ),
+    'body-medium': (
+        'font-size': 13px,
+        'line-height': 19px,
+        'font-weight': 500
+    ),
+    'body': (
+        'font-size': 13px,
+        'line-height': 19px,
+        'font-weight': 400
+    ),
+    'caption': (
+        'font-size': 12px,
+        'line-height': 17px,
+        'font-weight': 400
+    ),
+    'overline': (
+        'font-size': 11px,
+        'line-height': 14px,
+        'font-weight': 600,
+        'letter-spacing': 0.06em,
+        'text-transform': uppercase
+    ),
+    'mono': (
+        'font-family': var(--font-mono),
+        'font-size': 11px,
+        'line-height': 14px,
+        'font-weight': 500,
+        'font-variant-numeric': tabular-nums
+    )
+);
+
+@mixin text($size) {
+    $rules: map.get($styles, $size);
+
+    @if $rules == null {
+        @error 'Unknown typography size: #{$size}';
+    }
+
+    font-family: var(--font-sans);
+
+    @each $property, $value in $rules {
+        #{$property}: #{$value};
+    }
+}
+
+@mixin classes {
+    @each $size, $rules in $styles {
+        .text-#{$size} {
+            @include text($size);
+        }
+    }
+}

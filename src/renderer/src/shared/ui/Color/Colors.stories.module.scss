@@ -1,0 +1,145 @@
+.page {
+    min-height: 100vh;
+    padding: clamp(24px, 4vw, 48px);
+    color: var(--fg);
+    background: var(--bg);
+}
+
+.header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 28px;
+
+    h1 {
+        margin: 0;
+        font-size: clamp(2rem, 4vw, 3.5rem);
+        letter-spacing: -0.05em;
+    }
+}
+
+.eyebrow {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.description {
+    max-width: 580px;
+    margin: 12px 0 0;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.selection {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    span {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 8px 12px;
+        background: var(--raised);
+        font-size: 0.82rem;
+    }
+}
+
+.accentPreview {
+    display: flex;
+    min-height: 100px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-radius: 16px;
+    padding: 24px;
+    color: var(--accent-on);
+    background: var(--accent);
+
+    strong {
+        font-size: 0.88rem;
+        font-weight: 600;
+    }
+}
+
+.section {
+    margin-top: 36px;
+
+    h2 {
+        margin: 0 0 16px;
+        font-size: 1.1rem;
+    }
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.token {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--raised);
+}
+
+.swatch {
+    position: relative;
+    display: block;
+    height: 64px;
+    background-color: #fff;
+    background-image:
+        linear-gradient(45deg, #ececf0 25%, transparent 25%),
+        linear-gradient(-45deg, #ececf0 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #ececf0 75%),
+        linear-gradient(-45deg, transparent 75%, #ececf0 75%);
+    background-position:
+        0 0,
+        0 8px,
+        8px -8px,
+        -8px 0;
+    background-size: 16px 16px;
+
+    &::after {
+        position: absolute;
+        inset: 0;
+        background: var(--swatch-color);
+        content: '';
+    }
+}
+
+.tokenInfo {
+    display: flex;
+    min-height: 66px;
+    flex-direction: column;
+    gap: 5px;
+    padding: 11px 12px;
+
+    code {
+        font-size: 0.84rem;
+        font-weight: 700;
+    }
+
+    span {
+        overflow-wrap: anywhere;
+        color: var(--muted);
+        font-size: 0.74rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .accentPreview {
+        align-items: start;
+        flex-direction: column;
+    }
+}

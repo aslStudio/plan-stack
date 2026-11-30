@@ -1,0 +1,55 @@
+@use '@/shared/styles/colors';
+@use '@/shared/styles/typography';
+
+:root {
+    @include colors.tokens(colors.$shared);
+    @include colors.tokens(colors.$light);
+    @include colors.accents(colors.$light-accents);
+
+    --accent: var(--accent-violet);
+    --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, sans-serif;
+    --font-mono: var(--font-sans);
+
+    color-scheme: light;
+    font-family: var(--font-sans);
+    color: var(--fg);
+    background: var(--bg);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+}
+
+@include typography.classes;
+
+:root[data-theme='dark'] {
+    @include colors.tokens(colors.$dark);
+    @include colors.accents(colors.$dark-accents);
+
+    color-scheme: dark;
+}
+
+@each $name, $value in colors.$light-accents {
+    :root[data-accent='#{$name}'] {
+        --accent: var(--accent-#{$name});
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+}
+
+button,
+a {
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}

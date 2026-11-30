@@ -1,0 +1,87 @@
+$shared: (
+    'group-work': rgba(59, 130, 246, 1),
+    'group-study': rgba(236, 72, 153, 1),
+    'group-health': rgba(16, 185, 129, 1),
+    'group-home': rgba(234, 179, 8, 1),
+    'group-teal': rgba(20, 184, 166, 1),
+    'group-sky': rgba(14, 165, 233, 1),
+    'group-purple': rgba(168, 85, 247, 1),
+    'group-rose': rgba(244, 63, 94, 1),
+    'group-slate': rgba(100, 116, 139, 1),
+    'prio-high': rgba(239, 68, 68, 1),
+    'prio-medium': rgba(249, 115, 22, 1),
+    'prio-low': rgba(100, 116, 139, 1),
+    'success': rgba(16, 185, 129, 1),
+    'danger': rgba(239, 68, 68, 1),
+    'streak': rgba(249, 115, 22, 1)
+);
+
+$light: (
+    'bg': rgba(242, 242, 245, 1),
+    'fg': rgba(10, 10, 11, 1),
+    'muted': rgba(98, 98, 107, 1),
+    'line': rgba(10, 10, 20, 0.07),
+    'track': rgba(10, 10, 20, 0.07),
+    'field': rgba(10, 10, 20, 0.05),
+    'raised': rgba(255, 255, 255, 1),
+    'dash': rgba(10, 10, 20, 0.18),
+    'scrim': rgba(20, 20, 30, 0.18),
+    'glass-bg': rgba(255, 255, 255, 0.58),
+    'glass-border': rgba(255, 255, 255, 0.8),
+    'glass-strong-bg': rgba(255, 255, 255, 0.74),
+    'glass-strong-border': rgba(255, 255, 255, 0.9),
+    'accent-on': rgba(255, 255, 255, 1),
+    'prio-high-text': rgba(185, 28, 28, 1),
+    'prio-medium-text': rgba(194, 65, 12, 1),
+    'prio-low-text': rgba(71, 85, 105, 1),
+    'success-text': rgba(4, 120, 87, 1)
+);
+
+$dark: (
+    'bg': rgba(9, 9, 11, 1),
+    'fg': rgba(244, 244, 245, 1),
+    'muted': rgba(161, 161, 170, 1),
+    'line': rgba(255, 255, 255, 0.07),
+    'track': rgba(255, 255, 255, 0.09),
+    'field': rgba(255, 255, 255, 0.06),
+    'raised': rgba(255, 255, 255, 0.14),
+    'dash': rgba(255, 255, 255, 0.16),
+    'scrim': rgba(0, 0, 0, 0.45),
+    'glass-bg': rgba(26, 26, 30, 0.55),
+    'glass-border': rgba(255, 255, 255, 0.08),
+    'glass-strong-bg': rgba(30, 30, 36, 0.72),
+    'glass-strong-border': rgba(255, 255, 255, 0.1),
+    'accent-on': rgba(10, 10, 11, 1),
+    'prio-high-text': rgba(252, 165, 165, 1),
+    'prio-medium-text': rgba(253, 186, 116, 1),
+    'prio-low-text': rgba(203, 213, 225, 1),
+    'success-text': rgba(110, 231, 183, 1)
+);
+
+$light-accents: (
+    'violet': rgba(109, 74, 255, 1),
+    'blue': rgba(37, 99, 235, 1),
+    'orange': rgba(194, 65, 12, 1),
+    'green': rgba(21, 128, 61, 1),
+    'mono': rgba(10, 10, 11, 1)
+);
+
+$dark-accents: (
+    'violet': rgba(139, 116, 255, 1),
+    'blue': rgba(79, 139, 255, 1),
+    'orange': rgba(255, 122, 46, 1),
+    'green': rgba(34, 165, 90, 1),
+    'mono': rgba(244, 244, 245, 1)
+);
+
+@mixin tokens($values) {
+    @each $name, $value in $values {
+        --#{$name}: #{$value};
+    }
+}
+
+@mixin accents($values) {
+    @each $name, $value in $values {
+        --accent-#{$name}: #{$value};
+    }
+}

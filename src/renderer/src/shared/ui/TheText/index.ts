@@ -1,0 +1,6 @@
+export { TheText } from './TheText'
+export { TheTextSkeleton } from './TheTextSkeleton'
+export { textSizes, textWeights, textAligns } from './model'
+export { colors } from '@/shared/styles/color'
+export type { Color } from '@/shared/styles/color'
+export type { TheTextProps, TheTextSkeletonProps, TextSize, TextWeight, TextAlign } from './model'
