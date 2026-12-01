@@ -4,6 +4,8 @@ import React from 'react'
 
 import '@/app/styles/global.scss'
 
+import { SpriteInjector } from '@/shared/ui/SpriteInjector'
+
 window.desktopApi = {
     getAppVersion: async () => 'Storybook'
 }
@@ -46,7 +48,12 @@ const preview: Preview = {
         (Story, context) => {
             document.documentElement.dataset.theme = context.globals.theme as string
             document.documentElement.dataset.accent = context.globals.accentColor as string
-            return <Story />
+            return (
+                <>
+                    <SpriteInjector />
+                    <Story />
+                </>
+            )
         }
     ]
 }

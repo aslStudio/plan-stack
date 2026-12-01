@@ -1,0 +1,243 @@
+@use '@/shared/styles/radius';
+
+.root {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    min-width: 200px;
+    max-width: 100%;
+}
+
+.label,
+.fieldLabel {
+    margin-bottom: 6px;
+    color: var(--muted);
+    font: 600 11px/1.3 var(--font-sans);
+}
+
+.trigger {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 34px;
+    padding: 0 11px;
+    border: 1px solid var(--line);
+    @include radius.radiusLevel(all, radius-md);
+    color: var(--fg);
+    background: var(--field);
+    font: 500 13px/1.3 var(--font-sans);
+    text-align: left;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+        background: color-mix(in srgb, var(--field) 80%, var(--fg));
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+    }
+
+    &:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+    }
+}
+
+.error {
+    border-color: var(--danger);
+}
+
+.value {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.placeholder,
+.chevron {
+    color: var(--muted);
+}
+
+.chevron {
+    flex: none;
+    transition: transform 150ms ease;
+}
+
+.chevronOpen {
+    transform: rotate(180deg);
+}
+
+.helper {
+    margin-top: 6px;
+    color: var(--muted);
+    font: 400 11px/1.3 var(--font-sans);
+}
+
+.helperError,
+.createError {
+    color: var(--danger);
+}
+
+.menu {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 6px);
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: max(100%, 220px);
+    max-width: min(320px, calc(100vw - 32px));
+    padding: 6px;
+    border: 1px solid var(--glass-strong-border);
+    @include radius.radiusLevel(all, radius-lg);
+    background: var(--glass-strong-bg);
+    box-shadow: var(--shadow-raised);
+    backdrop-filter: blur(20px);
+}
+
+.search {
+    margin-bottom: 4px;
+}
+
+.options {
+    display: flex;
+    flex-direction: column;
+    max-height: 238px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.option,
+.newGroup {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 34px;
+    padding: 0 8px;
+    border: 0;
+    @include radius.radiusLevel(all, radius-md);
+    color: var(--fg);
+    background: transparent;
+    font: 500 13px/1.3 var(--font-sans);
+    text-align: left;
+    cursor: pointer;
+
+    &:hover,
+    &.activeOption {
+        background: var(--field);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: -2px;
+    }
+}
+
+.optionText {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.count {
+    color: var(--muted);
+    font: 400 11px/1 var(--font-sans);
+}
+
+.check {
+    display: flex;
+    justify-content: center;
+    width: 14px;
+}
+
+.createOption,
+.newGroup {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.empty {
+    padding: 9px 8px;
+    color: var(--muted);
+    font: 400 12px/1.3 var(--font-sans);
+}
+
+.footer {
+    padding-top: 4px;
+    border-top: 1px solid var(--line);
+}
+
+.newGroup > span {
+    font-size: 16px;
+}
+
+.createMenu {
+    padding: 12px;
+}
+
+.createMenu form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.colorField {
+    display: flex;
+    flex-direction: column;
+}
+
+.swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.swatch {
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 2px solid transparent;
+    @include radius.radiusLevel(all, radius-full);
+    background: var(--swatch-color);
+    background-clip: padding-box;
+    cursor: pointer;
+
+    &[aria-pressed='true'] {
+        outline: 2px solid var(--fg);
+        outline-offset: 2px;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+    }
+
+    &:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+    }
+}
+
+.createError {
+    font: 400 11px/1.3 var(--font-sans);
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chevron {
+        transition: none;
+    }
+}

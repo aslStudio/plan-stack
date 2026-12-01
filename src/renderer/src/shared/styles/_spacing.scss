@@ -1,0 +1,56 @@
+@use 'sass:map';
+
+$spaces: (
+    'space-2': 2px,
+    'space-4': 4px,
+    'space-6': 6px,
+    'space-8': 8px,
+    'space-10': 10px,
+    'space-12': 12px,
+    'space-14': 14px,
+    'space-16': 16px,
+    'space-18': 18px,
+    'space-22': 22px,
+    'space-28': 28px
+);
+
+@mixin apply($property, $direction, $level, $sign: plus) {
+    $value: map.get($spaces, $level);
+
+    @if $value == null {
+        @error 'Unknown spacing level: #{$level}';
+    }
+
+    @if $sign == minus {
+        $value: calc(#{$value} * -1);
+    } @else if $sign != plus {
+        @error 'Unknown spacing sign: #{$sign}';
+    }
+
+    @if $direction == both {
+        #{$property}: $value;
+    } @else if $direction == vertical {
+        #{$property}-top: $value;
+        #{$property}-bottom: $value;
+    } @else if $direction == horizontal {
+        #{$property}-left: $value;
+        #{$property}-right: $value;
+    } @else if
+        $direction == top or
+        $direction == right or
+        $direction == bottom or
+        $direction == left
+    {
+        #{$property}-#{$direction}: $value;
+    } @else {
+        @error 'Unknown spacing direction: #{$direction}';
+    }
+}
+
+@mixin paddingLevel($direction, $level) {
+    @include apply(padding, $direction, $level);
+}
+
+@mixin marginLevel($direction, $level, $sign: plus) {
+    @include apply(margin, $direction, $level, $sign);
+}

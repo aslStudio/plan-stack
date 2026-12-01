@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="check" viewBox="0 0 24 24">
+<path d="M5 12l4 4L19 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="chevron-down" viewBox="0 0 24 24">
+<path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="menu" viewBox="0 0 24 24">
+<path d="M20 16C20.5523 16 21 16.4477 21 17C21 17.5523 20.5523 18 20 18H4C3.44772 18 3 17.5523 3 17C3 16.4477 3.44772 16 4 16H20ZM20 11C20.5523 11 21 11.4477 21 12C21 12.5523 20.5523 13 20 13H4C3.44772 13 3 12.5523 3 12C3 11.4477 3.44772 11 4 11H20ZM20 6C20.5523 6 21 6.44772 21 7C21 7.55228 20.5523 8 20 8H4C3.44772 8 3 7.55228 3 7C3 6.44772 3.44772 6 4 6H20Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="outline-check" viewBox="0 0 24 24">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M19.6214 5.84896C19.981 6.19216 19.9942 6.76186 19.651 7.12141L9.151 18.1214C8.98368 18.2967 8.75274 18.3971 8.51044 18.3999C8.26813 18.4027 8.03493 18.3077 7.86358 18.1364L4.36358 14.6364C4.01211 14.2849 4.01211 13.7151 4.36358 13.3636C4.71505 13.0121 5.2849 13.0121 5.63637 13.3636L8.485 16.2122L18.349 5.87855C18.6922 5.519 19.2619 5.50575 19.6214 5.84896Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="priority-flag" viewBox="0 0 24 24">
+<path d="M5 2h2v20H5zM8 3h11l-2.5 4.5L19 12H8z" fill="currentColor"/>
+    </symbol>
+    <symbol id="search" viewBox="0 0 24 24">
+<circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+</svg>

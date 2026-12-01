@@ -1,0 +1,14 @@
+@use '@/shared/styles/radius';
+
+.root {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 22px;
+    padding: 0 6px;
+    @include radius.radiusLevel(all, radius-sm);
+    color: var(--priority-text);
+    background: color-mix(in srgb, var(--priority-color) 12%, transparent);
+    font: 600 11px/1 var(--font-sans);
+    white-space: nowrap;
+}

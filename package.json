@@ -5,14 +5,19 @@
     "description": "Planstask desktop application",
     "main": "./out/main/index.js",
     "scripts": {
+        "sprite": "node ./bin/generate-sprite.mjs",
+        "predev": "npm run sprite",
         "dev": "electron-vite dev",
+        "prebuild": "npm run sprite",
         "start": "electron-vite preview",
         "build": "npm run typecheck && electron-vite build",
         "typecheck": "tsc -p tsconfig.node.json --noEmit && tsc -p tsconfig.web.json --noEmit",
         "lint": "eslint . && prettier --check .",
         "format": "prettier --write .",
         "format:check": "prettier --check .",
+        "prestorybook": "npm run sprite",
         "storybook": "storybook dev -p 6006",
+        "prebuild-storybook": "npm run sprite",
         "build-storybook": "storybook build"
     },
     "dependencies": {

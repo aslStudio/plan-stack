@@ -9,6 +9,7 @@
     --accent: var(--accent-violet);
     --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, sans-serif;
     --font-mono: var(--font-sans);
+    --shadow-raised: 0 1px 4px rgba(10, 10, 20, 0.12);
 
     color-scheme: light;
     font-family: var(--font-sans);
@@ -24,6 +25,8 @@
 :root[data-theme='dark'] {
     @include colors.tokens(colors.$dark);
     @include colors.accents(colors.$dark-accents);
+
+    --shadow-raised: 0 1px 5px rgba(0, 0, 0, 0.28);
 
     color-scheme: dark;
 }

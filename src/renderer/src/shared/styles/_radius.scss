@@ -1,0 +1,45 @@
+@use 'sass:map';
+
+$radii: (
+    'radius-xs': 0,
+    'radius-sm': 4px,
+    'radius-md': 8px,
+    'radius-lg': 12px,
+    'radius-xl': 16px,
+    'radius-2xl': 18px,
+    'radius-3xl': 22px,
+    'radius-full': 9999px
+);
+
+@mixin radiusLevel($variant, $level) {
+    $value: map.get($radii, $level);
+
+    @if $value == null {
+        @error 'Unknown radius level: #{$level}';
+    }
+
+    @if $variant == all or $variant == both {
+        border-radius: $value;
+    } @else if $variant == top {
+        border-top-left-radius: $value;
+        border-top-right-radius: $value;
+    } @else if $variant == right {
+        border-top-right-radius: $value;
+        border-bottom-right-radius: $value;
+    } @else if $variant == bottom {
+        border-bottom-left-radius: $value;
+        border-bottom-right-radius: $value;
+    } @else if $variant == left {
+        border-top-left-radius: $value;
+        border-bottom-left-radius: $value;
+    } @else if
+        $variant == top-left or
+        $variant == top-right or
+        $variant == bottom-right or
+        $variant == bottom-left
+    {
+        border-#{$variant}-radius: $value;
+    } @else {
+        @error 'Unknown radius variant: #{$variant}';
+    }
+}

@@ -1,0 +1,46 @@
+.root {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    width: 34px;
+    height: 20px;
+    padding: 2px;
+    border: 0;
+    border-radius: 9999px;
+    background: var(--dash);
+    vertical-align: middle;
+    transition: background-color 200ms ease;
+
+    &::after {
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+        content: '';
+        transition: transform 200ms ease;
+    }
+
+    &:disabled {
+        cursor: not-allowed;
+        opacity: 0.45;
+    }
+}
+
+.active {
+    background: var(--accent);
+
+    &::after {
+        transform: translateX(14px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .root,
+    .root::after {
+        transition: none;
+    }
+}

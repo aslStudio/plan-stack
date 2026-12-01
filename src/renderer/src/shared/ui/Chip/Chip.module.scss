@@ -1,0 +1,66 @@
+@use '@/shared/styles/radius';
+
+.root {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    max-width: 100%;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    @include radius.radiusLevel(all, radius-full);
+    color: var(--fg);
+    background: var(--field);
+    font: 500 12px/1 var(--font-sans);
+    white-space: nowrap;
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease,
+        box-shadow 150ms ease;
+
+    &:not(:disabled):hover {
+        background: color-mix(in srgb, var(--field) 80%, var(--fg));
+    }
+
+    &:disabled {
+        cursor: not-allowed;
+        opacity: 0.45;
+    }
+}
+
+.size_28 {
+    min-height: 28px;
+}
+
+.size_34 {
+    min-height: 34px;
+    padding: 0 12px;
+    font-size: 13px;
+}
+
+.view_default.selected {
+    border-color: color-mix(in srgb, var(--c) 55%, transparent);
+    background: color-mix(in srgb, var(--c) 12%, transparent);
+}
+
+.view_filter {
+    color: var(--muted);
+    background: transparent;
+
+    &.selected {
+        border-color: var(--glass-border);
+        color: var(--fg);
+        background: var(--raised);
+        box-shadow: var(--shadow-raised);
+    }
+}
+
+.label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.count {
+    color: var(--muted);
+    font-size: 11px;
+}

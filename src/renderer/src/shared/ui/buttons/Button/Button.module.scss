@@ -1,0 +1,145 @@
+@use '@/shared/styles/radius';
+
+.root {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    @include radius.radiusLevel(all, radius-md);
+    font: 600 13px/1 var(--font-sans);
+    white-space: nowrap;
+    text-decoration: none;
+    user-select: none;
+    transition:
+        background-color 150ms ease,
+        color 150ms ease;
+
+    &:disabled,
+    &[aria-disabled='true'] {
+        cursor: not-allowed;
+        opacity: 0.45;
+    }
+}
+
+.content {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.size_34 {
+    min-height: 34px;
+    padding: 0 12px;
+}
+
+.size_28 {
+    min-height: 28px;
+    padding: 0 8px;
+}
+
+.view_primary {
+    color: var(--accent-on);
+    background: var(--accent);
+
+    &:not(:disabled, [aria-disabled='true']):hover {
+        background: color-mix(in srgb, var(--accent) 85%, black);
+    }
+}
+
+.view_secondary {
+    color: var(--fg);
+    background: var(--field);
+
+    &:not(:disabled, [aria-disabled='true']):hover {
+        background: color-mix(in srgb, var(--field) 80%, var(--fg));
+    }
+}
+
+.view_soft {
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+
+    &:not(:disabled, [aria-disabled='true']):hover {
+        background: color-mix(in srgb, var(--accent) 18%, transparent);
+    }
+}
+
+.view_ghost {
+    color: var(--muted);
+    background: transparent;
+
+    &:not(:disabled, [aria-disabled='true']):hover {
+        background: var(--field);
+    }
+}
+
+.view_danger {
+    color: var(--accent-on);
+    background: var(--danger);
+
+    &:not(:disabled, [aria-disabled='true']):hover {
+        background: color-mix(in srgb, var(--danger) 85%, black);
+    }
+}
+
+.wide {
+    width: 100%;
+}
+
+.iconOnly {
+    aspect-ratio: 1;
+    padding: 0;
+
+    &.size_34 {
+        width: 34px;
+    }
+
+    &.size_28 {
+        width: 28px;
+    }
+}
+
+.round {
+    @include radius.radiusLevel(all, radius-full);
+}
+
+.shortcut {
+    margin-left: 4px;
+    padding: 2px 4px;
+    border-radius: 4px;
+    background: color-mix(in srgb, currentColor 12%, transparent);
+    font: 500 11px/1 var(--font-mono);
+}
+
+.loading .content {
+    visibility: hidden;
+}
+
+.loader {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+}
+
+.skeleton {
+    pointer-events: none;
+    animation: pulse 1.4s ease-in-out infinite;
+}
+
+.skeleton:not(.iconOnly) {
+    min-width: 96px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton {
+        animation: none;
+    }
+}
+
+@keyframes pulse {
+    50% {
+        opacity: 0.55;
+    }
+}

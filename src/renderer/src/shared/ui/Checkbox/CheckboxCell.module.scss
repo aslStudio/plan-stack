@@ -1,0 +1,23 @@
+.root {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.title {
+    color: var(--fg);
+    font: 400 12px/1.4 var(--font-sans);
+}
+
+.description {
+    color: var(--muted);
+    font: 400 11px/1.4 var(--font-sans);
+}
