@@ -1,0 +1,82 @@
+@use '@/shared/styles/today-mixins' as m;
+
+.panel {
+    @include m.panel;
+}
+.scrim {
+    @include m.scrim;
+}
+.modal {
+    @include m.modal;
+}
+.modal-heading {
+    @include m.modal-heading;
+}
+.modal-footer {
+    @include m.modal-footer;
+}
+
+.description-input {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--fg);
+}
+
+.editor-title {
+    margin-bottom: 12px;
+}
+
+.description-input {
+    resize: vertical;
+    color: var(--muted);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    align-items: center;
+    gap: 12px;
+    min-height: 46px;
+    border-top: 1px solid var(--line);
+    padding-top: 7px;
+}
+
+.form-row > span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.priority-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.time-inputs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.time-inputs > div {
+    width: 105px;
+}
+
+.color-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.color-choices button {
+    width: 22px;
+    height: 22px;
+    border: 0;
+    border-radius: 50%;
+}
+
+.color-choices .color-selected {
+    outline: 2px solid var(--fg);
+    outline-offset: 2px;
+}

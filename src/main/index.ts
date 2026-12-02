@@ -1,12 +1,20 @@
 import { BrowserWindow, app, ipcMain, shell } from 'electron'
 import { join } from 'node:path'
 
+import {
+    changeTodayRecord,
+    deleteTodayRecord,
+    getTodaySnapshot,
+    initializeTodayStore
+} from './today-store'
+
 function createWindow(): void {
     const window = new BrowserWindow({
-        width: 1100,
-        height: 720,
+        width: 1440,
+        height: 900,
         minWidth: 720,
         minHeight: 520,
+        titleBarStyle: process.platform === 'darwin' ? 'hiddenInset' : 'default',
         webPreferences: {
             preload: join(__dirname, '../preload/index.js'),
             sandbox: true,
@@ -27,8 +35,11 @@ function createWindow(): void {
     }
 }
 
-app.whenReady().then(() => {
-    ipcMain.handle('app:get-version', () => app.getVersion())
+app.whenReady().then(async () => {
+    await initializeTodayStore()
+    ipcMain.handle('today:get', getTodaySnapshot)
+    ipcMain.handle('today:change', (_event, change) => changeTodayRecord(change))
+    ipcMain.handle('today:delete', (_event, collection, id) => deleteTodayRecord(collection, id))
     createWindow()
 
     app.on('activate', () => {

@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import React from 'react'
 
+import { Icon } from '@/shared/ui/Icon'
+
 import { buttonSizes, buttonViews } from '../model'
 
 import { Button } from './Button'
@@ -35,9 +37,13 @@ export const Playground: Story = {}
 export const Variants: Story = {
     render: () => (
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 12 }}>
-            <Button view="primary">+ Задача</Button>
+            <Button view="primary">
+                <Icon name="plus" size={15} /> Задача
+            </Button>
             <Button>Отмена</Button>
-            <Button view="soft">+ Задача на день</Button>
+            <Button view="soft">
+                <Icon name="plus" size={15} /> Задача на день
+            </Button>
             <Button view="ghost">Показать ещё 3</Button>
             <Button view="danger">Удалить</Button>
             <Button view="primary" shortcut="⌘↵">

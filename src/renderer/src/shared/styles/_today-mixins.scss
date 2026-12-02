@@ -1,0 +1,76 @@
+@mixin panel {
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    background: var(--glass-bg);
+    box-shadow:
+        inset 0 1px 0 var(--glass-border),
+        0 12px 32px -16px rgba(20, 20, 50, 0.18);
+    backdrop-filter: blur(28px) saturate(180%);
+}
+
+@mixin section-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 28px;
+
+    h2 {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 600;
+    }
+    > span {
+        color: var(--muted);
+        font-size: 12px;
+    }
+    button {
+        margin-left: auto;
+    }
+}
+
+@mixin empty {
+    margin: 10px 4px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@mixin scrim {
+    position: fixed;
+    z-index: 10;
+    inset: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    overflow-y: auto;
+    padding: min(110px, 12vh) 16px 30px;
+    background: var(--scrim);
+}
+
+@mixin modal {
+    width: min(580px, 100%);
+    border-radius: 22px;
+    padding: 20px 22px 18px;
+    background: var(--glass-strong-bg);
+    backdrop-filter: blur(40px);
+    box-shadow: 0 30px 80px -20px rgba(20, 20, 50, 0.35);
+}
+
+@mixin modal-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+@mixin modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+}

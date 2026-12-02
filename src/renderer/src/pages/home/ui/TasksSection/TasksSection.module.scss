@@ -1,0 +1,88 @@
+@use '@/shared/styles/today-mixins' as m;
+
+.panel {
+    @include m.panel;
+}
+.empty {
+    @include m.empty;
+}
+
+.task-list {
+    padding: 8px 16px 10px;
+}
+
+.task-section {
+    margin-bottom: 6px;
+}
+
+.task-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 0 4px;
+}
+
+.task-section-heading i {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+}
+
+.task-section-heading strong {
+    font-weight: 600;
+}
+
+.task-section-heading small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.add-row {
+    display: block;
+    width: 100%;
+    min-height: 36px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--muted) !important;
+    text-align: left;
+}
+
+.add-row:hover,
+.add-small:hover {
+    background: var(--field);
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    align-items: start;
+    gap: 12px;
+}
+
+.board-column {
+    min-height: 95px;
+    padding: 10px;
+}
+
+.board-column .task-section-heading {
+    display: flex;
+    align-items: center;
+    padding: 0 6px;
+}
+
+.skeleton-task-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    border-top: 1px solid var(--line);
+}
+.skeleton-check {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--track);
+}

@@ -1,0 +1,24 @@
+@use '@/shared/styles/today-mixins' as m;
+
+.right-sidebar {
+    @include m.panel;
+    flex: 1 0 300px;
+    max-width: 340px;
+    padding: 20px 18px;
+}
+
+.right-sidebar section + section {
+    margin-top: 22px;
+}
+
+@media (max-width: 1200px) {
+    .right-sidebar {
+        max-width: none;
+    }
+}
+
+@media (max-width: 760px) {
+    .right-sidebar {
+        flex: 1 1 100%;
+    }
+}

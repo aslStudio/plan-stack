@@ -1,0 +1,93 @@
+@use '@/shared/styles/today-mixins' as m;
+
+.panel {
+    @include m.panel;
+}
+.section-heading {
+    @include m.section-heading;
+}
+
+.goals {
+    margin-bottom: 24px;
+}
+
+.goal-strip {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    margin: 8px -18px 0;
+    padding: 2px 18px 10px;
+    scrollbar-width: none;
+}
+
+.goal-strip::-webkit-scrollbar {
+    display: none;
+}
+
+.goal-card {
+    display: flex;
+    flex: 0 0 232px;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 139px;
+    border-radius: 16px;
+    padding: 14px 14px 12px;
+}
+
+.goal-card.pinned {
+    outline: 1.5px solid color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.goal-card strong {
+    min-height: 36px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.goal-card small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.goal-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.goal-top > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.goal-top button {
+    border: 0;
+    background: transparent;
+    color: var(--accent);
+    font-size: 16px;
+}
+
+.goal-track {
+    height: 5px;
+    border-radius: 3px;
+    background: var(--track);
+}
+
+.goal-track i {
+    display: block;
+    height: 100%;
+    border-radius: 3px;
+}
+
+.new-goal {
+    flex: 0 0 120px;
+    min-height: 139px;
+    border: 1.5px dashed var(--dash);
+    border-radius: 16px;
+    background: transparent;
+    color: var(--muted) !important;
+}

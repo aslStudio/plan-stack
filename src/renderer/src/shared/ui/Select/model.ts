@@ -34,6 +34,7 @@ export const selectGroupColors: SelectGroupColor[] = [
     'group-health',
     'group-home',
     'group-teal',
+    'group-orange',
     'group-sky',
     'group-purple',
     'group-slate'

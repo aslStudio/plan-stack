@@ -1,1 +1,2 @@
-export { HomePage } from './ui/HomePage'
+export { HomePage, HomePageSkeleton } from './ui'
+export type { HomePageProps } from './model'

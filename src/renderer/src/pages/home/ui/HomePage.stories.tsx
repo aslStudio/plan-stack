@@ -1,17 +1,35 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import React from 'react'
+import { MemoryRouter, Route, Routes } from 'react-router'
 
-import { HomePage } from './HomePage'
+import { AppLayout } from '@/app/ui/AppLayout'
+
+import { HomePageProcess } from '@/processes/home/ui'
+
+import { TodayWorkspaceProvider } from '@/entities/today'
 
 const meta = {
     title: 'Pages/Home',
-    component: HomePage,
+    component: HomePageProcess,
     parameters: {
         layout: 'fullscreen'
     }
-} satisfies Meta<typeof HomePage>
+} satisfies Meta<typeof HomePageProcess>
 
 export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
+export const Default: Story = {
+    render: () => (
+        <MemoryRouter initialEntries={['/today']}>
+            <TodayWorkspaceProvider>
+                <Routes>
+                    <Route element={<AppLayout />}>
+                        <Route path="today" element={<HomePageProcess />} />
+                    </Route>
+                </Routes>
+            </TodayWorkspaceProvider>
+        </MemoryRouter>
+    )
+}

@@ -1,0 +1,80 @@
+.shell {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 100vh;
+    padding: 10px;
+    background: var(--bg);
+    font-size: 13px;
+    letter-spacing: -0.005em;
+}
+
+.content {
+    flex: 999 1 560px;
+    min-width: 0;
+    padding: 18px 18px 28px;
+}
+
+.focused-skeleton {
+    display: grid;
+    gap: 16px;
+}
+
+.error {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 20;
+    border-radius: 9px;
+    padding: 10px 14px;
+    background: var(--fg);
+    color: var(--bg);
+}
+
+.loading {
+    padding: 30px;
+    color: var(--muted);
+}
+
+.skeleton-layer {
+    width: 100%;
+}
+
+.skeleton-exit {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 300ms ease;
+}
+
+.loaded-layer {
+    animation: content-enter 300ms ease both;
+}
+
+@keyframes content-enter {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton-exit {
+        transition: none;
+    }
+    .loaded-layer {
+        animation: none;
+    }
+}
+
+@media (max-width: 760px) {
+    .content {
+        flex: 1 1 100%;
+        padding: 12px;
+    }
+}

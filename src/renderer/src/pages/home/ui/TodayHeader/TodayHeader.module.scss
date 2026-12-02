@@ -1,0 +1,83 @@
+.header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.date {
+    margin: 0 0 2px;
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: capitalize;
+}
+
+.heading-line {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.heading-line h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.progress {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.progress-track {
+    display: flex;
+    width: 88px;
+    height: 4px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--track);
+}
+
+.progress-track span {
+    background: var(--accent);
+}
+
+.progress-track em {
+    background: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.progress small {
+    font-size: 12px;
+}
+
+.header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skeleton-titles {
+    display: grid;
+    gap: 10px;
+}
+.skeleton-action {
+    width: 120px;
+}
+.skeleton-button {
+    width: 90px;
+}
+
+@media (max-width: 760px) {
+    .header {
+        align-items: flex-start;
+    }
+    .header-actions {
+        width: 100%;
+    }
+}

@@ -59,10 +59,21 @@ src/
   renderer/
     src/
       app/          Инициализация приложения и глобальные стили
-      pages/        Экраны приложения
+      processes/    Контейнеры маршрутов и подготовка данных для страниц
+      pages/        Типы props и верстка страниц
+      widgets/      Боковые панели и составные блоки экрана
+      entities/     Модели, локальный репозиторий и общий store данных
       shared/       Общий код без бизнес-смысла
 ```
 
-Структура renderer следует Feature-Sliced Design: `app → pages → widgets → features → entities → shared`. Добавляйте `widgets`, `features` и `entities` по мере появления соответствующего кода; пустые слои не нужны. Слайсы экспортируют компоненты через `index.ts`, а импорты идут только в нижележащие слои. Алиас `@/` указывает на `src/renderer/src` в TypeScript, SCSS, приложении и Storybook. Например: `@use '@/shared/styles/colors';`.
+`app` задаёт маршруты и общий `AppLayout`. `processes/home/HomePageProcess` берёт данные из `entities/today`, рассчитывает секции и передаёт странице props. В `pages/home` лежат модель props и верстка. `Sidebar` и `RightSidebar` вынесены в `widgets` и остаются на экране при смене маршрута. Для Electron используется `HashRouter`: сейчас доступны `/today`, `/backlog`, `/goals` и `/calendar`. Слайсы экспортируют код через `index.ts`. Алиас `@/` указывает на `src/renderer/src` в TypeScript, SCSS, приложении и Storybook.
 
 Доступ к Node.js из React отключён. Новые возможности Electron добавляйте через `src/preload` и обработчики в `src/main`, предоставляя renderer только нужные методы.
+
+## Экран «Сегодня» и хранение
+
+Модели задач, групп, целей, привычек, отметок привычек, блоков календаря и настроек вида находятся в `src/renderer/src/entities/today/model.ts`. Даты хранятся в формате `YYYY-MM-DD` по местному календарному дню, время — в формате `HH:mm`. Отсутствие даты у задачи означает бэклог. Удалённые записи помечаются `deletedAt`, чтобы будущая синхронизация могла передавать удаления.
+
+Electron main process сохраняет данные атомарной заменой JSON-файла `today-v1.json` в `app.getPath('userData')`. Renderer работает с `todayRepository`, `useTodayData` и `TodayWorkspaceProvider` из `entities/today`; реализация репозитория сейчас вызывает только типизированный preload-мост. При подключении backend репозиторий можно заменить без изменений компонентов экрана. `mergeTodayData` в `src/main/today-store.ts` подготовлен для входящих изменений: для каждой записи выбирается более позднее `updatedAt`.
+
+На macOS экран сейчас показывает «iCloud не подключён»: отдельный CloudKit контейнер, Bundle ID, Apple Team и подписанная сборка ещё не созданы. Локальное хранение работает независимо от этого. Следующий этап синхронизации — создать CloudKit private database и custom zone, подписать macOS приложение с iCloud/CloudKit entitlement, передавать изменения задач, привычек и календаря, включая tombstone-записи, через нативный мост, а после подтверждения сервера обновлять статус в интерфейсе. На других платформах остаётся только локальное хранение.

@@ -24,6 +24,7 @@ export const colors = [
     'group-health',
     'group-home',
     'group-teal',
+    'group-orange',
     'group-sky',
     'group-purple',
     'group-rose',

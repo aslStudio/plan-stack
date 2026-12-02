@@ -1,0 +1,88 @@
+@use '@/shared/styles/today-mixins' as m;
+
+.schedule {
+    min-width: 0;
+}
+.section-heading {
+    @include m.section-heading;
+}
+
+.timeline {
+    position: relative;
+    margin-top: 8px;
+}
+
+.hour {
+    height: 34px;
+    border-top: 1px solid var(--line);
+    padding-top: 2px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+}
+
+.calendar-block {
+    position: absolute;
+    right: 0;
+    left: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2px;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--group-color) 55%, transparent);
+    border-radius: 8px;
+    padding: 4px 8px;
+    background: color-mix(in srgb, var(--group-color) 20%, var(--bg));
+    text-align: left;
+}
+
+.calendar-block strong {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.calendar-block small {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--group-color);
+    font-size: 10px;
+}
+
+.now-line {
+    position: absolute;
+    right: 0;
+    left: 38px;
+    z-index: 2;
+    height: 2px;
+    background: #ef4444;
+    pointer-events: none;
+
+    &::before {
+        position: absolute;
+        top: -3px;
+        left: -3px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #ef4444;
+        content: '';
+    }
+
+    span {
+        position: absolute;
+        top: -8px;
+        right: 0;
+        border-radius: 5px;
+        padding: 2px 5px;
+        background: #ef4444;
+        color: white;
+        font-family: var(--font-mono);
+        font-size: 10px;
+    }
+}

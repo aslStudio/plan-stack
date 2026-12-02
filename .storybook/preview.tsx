@@ -4,10 +4,39 @@ import React from 'react'
 
 import '@/app/styles/global.scss'
 
+import { type TodayRepository, createEmptyTodayData } from '@/entities/today/model'
+
 import { SpriteInjector } from '@/shared/ui/SpriteInjector'
 
-window.desktopApi = {
-    getAppVersion: async () => 'Storybook'
+const todayData = createEmptyTodayData()
+
+;(
+    window as unknown as Window & {
+        desktopApi: {
+            getToday: TodayRepository['read']
+            changeToday: TodayRepository['write']
+            deleteToday: TodayRepository['remove']
+            onTodayChanged: TodayRepository['subscribe']
+        }
+    }
+).desktopApi = {
+    getToday: async () => ({ data: todayData, syncStatus: 'local' }),
+    changeToday: async ({ collection, record }) => {
+        const records = todayData[collection] as unknown as Array<
+            Record<string, unknown> & { id: string }
+        >
+        const index = records.findIndex((item) => item.id === record.id)
+        const next = {
+            ...(index >= 0 ? records[index] : {}),
+            ...record,
+            updatedAt: new Date().toISOString()
+        }
+        if (index >= 0) records[index] = next
+        else records.push(next)
+        return { data: structuredClone(todayData), syncStatus: 'local' }
+    },
+    deleteToday: async () => ({ data: todayData, syncStatus: 'local' }),
+    onTodayChanged: () => () => {}
 }
 
 const preview: Preview = {

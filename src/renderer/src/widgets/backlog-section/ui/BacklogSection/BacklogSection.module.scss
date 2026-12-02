@@ -1,0 +1,75 @@
+@use '@/shared/styles/today-mixins' as m;
+
+.panel {
+    @include m.panel;
+}
+.section-heading {
+    @include m.section-heading;
+}
+.empty {
+    @include m.empty;
+}
+
+.backlog {
+    margin-top: 24px;
+    padding: 14px 16px 10px;
+}
+
+.group-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 22px;
+    border-radius: 7px;
+    padding: 0 8px;
+    background: color-mix(in srgb, var(--group-color) 13%, transparent);
+    color: var(--group-color);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.add-row {
+    width: 100%;
+    justify-content: flex-start;
+}
+
+.backlog-filters {
+    display: flex;
+    gap: 2px;
+    overflow-x: auto;
+    margin-left: auto;
+}
+
+.backlog-row {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    gap: 10px;
+    border-top: 1px solid var(--line);
+}
+
+.backlog-row > span:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.skeleton-check {
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--track);
+}
+
+@media (max-width: 760px) {
+    .backlog-filters {
+        width: 100%;
+        margin-left: 0;
+    }
+    .section-heading {
+        flex-wrap: wrap;
+    }
+}

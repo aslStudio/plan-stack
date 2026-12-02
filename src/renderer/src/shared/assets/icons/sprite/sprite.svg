@@ -1,9 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="arrow-right" viewBox="0 0 24 24">
+<path d="M5 12h14m0 0-5.5-5.5M19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="arrow-up" viewBox="0 0 24 24">
+<path d="M12 19V5m0 0-5.5 5.5M12 5l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="backlog" viewBox="0 0 24 24">
+<rect x="4" y="3.5" width="16" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M8 9h8M8 13h8M8 17h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="calendar" viewBox="0 0 24 24">
+<rect x="3.5" y="4.5" width="17" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M3.5 9.5h17M8 3v3M16 3v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M8.5 13.5h2M13.5 13.5h2M8.5 17h2M13.5 17h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
     <symbol id="check" viewBox="0 0 24 24">
 <path d="M5 12l4 4L19 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
     <symbol id="chevron-down" viewBox="0 0 24 24">
 <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="close" viewBox="0 0 24 24">
+<path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
     </symbol>
     <symbol id="menu" viewBox="0 0 24 24">
 <path d="M20 16C20.5523 16 21 16.4477 21 17C21 17.5523 20.5523 18 20 18H4C3.44772 18 3 17.5523 3 17C3 16.4477 3.44772 16 4 16H20ZM20 11C20.5523 11 21 11.4477 21 12C21 12.5523 20.5523 13 20 13H4C3.44772 13 3 12.5523 3 12C3 11.4477 3.44772 11 4 11H20ZM20 6C20.5523 6 21 6.44772 21 7C21 7.55228 20.5523 8 20 8H4C3.44772 8 3 7.55228 3 7C3 6.44772 3.44772 6 4 6H20Z" fill="currentColor"/>
@@ -11,11 +29,32 @@
     <symbol id="outline-check" viewBox="0 0 24 24">
 <path fill-rule="evenodd" clip-rule="evenodd" d="M19.6214 5.84896C19.981 6.19216 19.9942 6.76186 19.651 7.12141L9.151 18.1214C8.98368 18.2967 8.75274 18.3971 8.51044 18.3999C8.26813 18.4027 8.03493 18.3077 7.86358 18.1364L4.36358 14.6364C4.01211 14.2849 4.01211 13.7151 4.36358 13.3636C4.71505 13.0121 5.2849 13.0121 5.63637 13.3636L8.485 16.2122L18.349 5.87855C18.6922 5.519 19.2619 5.50575 19.6214 5.84896Z" fill="currentColor"/>
     </symbol>
+    <symbol id="pin-fill" viewBox="0 0 24 24">
+<path d="M8 4.5h8l-1.2 5 2.7 2.8v1.2h-11v-1.2l2.7-2.8L8 4.5Z" fill="currentColor"/>
+    <path d="M12 13.5v6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="pin" viewBox="0 0 24 24">
+<path d="M8 4.5h8l-1.2 5 2.7 2.8v1.2h-11v-1.2l2.7-2.8L8 4.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M12 13.5v6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="plus" viewBox="0 0 24 24">
+<path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
     <symbol id="priority-flag" viewBox="0 0 24 24">
 <path d="M5 2h2v20H5zM8 3h11l-2.5 4.5L19 12H8z" fill="currentColor"/>
     </symbol>
     <symbol id="search" viewBox="0 0 24 24">
 <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
     <path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="target" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+    </symbol>
+    <symbol id="today" viewBox="0 0 24 24">
+<rect x="3.5" y="4.5" width="17" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M3.5 9.5h17M8 3v3M16 3v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="12" cy="15" r="2.1" fill="currentColor"/>
     </symbol>
 </svg>

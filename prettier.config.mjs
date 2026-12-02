@@ -9,6 +9,7 @@ export default {
     importOrder: [
         '<THIRD_PARTY_MODULES>',
         '^@/app(/.*)?$',
+        '^@/processes(/.*)?$',
         '^@/pages(/.*)?$',
         '^@/widgets(/.*)?$',
         '^@/features(/.*)?$',

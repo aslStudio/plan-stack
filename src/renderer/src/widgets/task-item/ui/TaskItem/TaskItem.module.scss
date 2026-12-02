@@ -1,0 +1,89 @@
+.task-row {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    gap: 12px;
+    border-top: 1px solid var(--line);
+    padding: 0 6px;
+}
+
+.task-card {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    background: var(--raised);
+}
+
+.task-title {
+    flex: 1;
+    min-width: 100px;
+    overflow: hidden;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.struck {
+    color: var(--muted);
+    text-decoration: line-through;
+}
+.goal-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 140px;
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.group-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 22px;
+    border-radius: 7px;
+    padding: 0 8px;
+    background: color-mix(in srgb, var(--group-color) 13%, transparent);
+    color: var(--group-color);
+    font-size: 11px;
+    white-space: nowrap;
+}
+.time {
+    width: 82px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-align: right;
+}
+.task-card .task-title {
+    flex-basis: calc(100% - 30px);
+    white-space: normal;
+}
+.task-card .goal-link {
+    flex-basis: 100%;
+}
+.task-card .time {
+    width: auto;
+    margin-left: auto;
+}
+
+@media (max-width: 760px) {
+    .task-row {
+        flex-wrap: wrap;
+        gap: 6px 10px;
+        padding: 8px 6px;
+    }
+    .task-row .task-title {
+        flex-basis: calc(100% - 30px);
+    }
+    .task-row .goal-link {
+        margin-left: 30px;
+    }
+}
