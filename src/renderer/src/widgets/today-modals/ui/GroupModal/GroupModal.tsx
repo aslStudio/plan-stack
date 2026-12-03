@@ -3,8 +3,12 @@ import React from 'react'
 
 import { TaskItem } from '@/widgets/task-item'
 
-import { dateKey, useTodayContext } from '@/entities/today'
+import { useWorkspaceControls } from '@/features/workspace-controls'
 
+import { useGroupsQuery } from '@/entities/group'
+import { useTasksQuery, useUpsertTaskMutation } from '@/entities/task'
+
+import { dateKey } from '@/shared/lib/date'
 import { Icon } from '@/shared/ui/Icon'
 import { TheText } from '@/shared/ui/TheText'
 import { Button } from '@/shared/ui/buttons'
@@ -12,7 +16,13 @@ import { Button } from '@/shared/ui/buttons'
 import styles from './GroupModal.module.scss'
 
 export const GroupModal: React.FC = () => {
-    const { activeBlock, setActiveBlock, groupFor, dayTasks, backlog, change } = useTodayContext()
+    const { activeBlock, setActiveBlock, setError } = useWorkspaceControls()
+    const tasks = useTasksQuery()
+    const groups = useGroupsQuery()
+    const mutation = useUpsertTaskMutation()
+    const dayTasks = tasks.data?.filter((task) => task.scheduledDate === dateKey()) ?? []
+    const backlog = tasks.data?.filter((task) => !task.scheduledDate) ?? []
+    const group = groups.data?.find((item) => item.id === activeBlock)
 
     return (
         <>
@@ -31,7 +41,7 @@ export const GroupModal: React.FC = () => {
                     >
                         <div className={styles['modal-heading']}>
                             <TheText as="strong" size="heading">
-                                {groupFor(activeBlock)?.name}
+                                {group?.name}
                             </TheText>
                             <Button
                                 view="secondary"
@@ -62,10 +72,14 @@ export const GroupModal: React.FC = () => {
                                         view="soft"
                                         size={28}
                                         onClick={() =>
-                                            void change('tasks', {
-                                                id: task.id,
-                                                scheduledDate: dateKey()
-                                            })
+                                            void mutation
+                                                .mutateAsync({
+                                                    id: task.id,
+                                                    scheduledDate: dateKey()
+                                                })
+                                                .catch(() =>
+                                                    setError('Не удалось сохранить задачу')
+                                                )
                                         }
                                     >
                                         <Icon name="plus" size={14} /> В блок

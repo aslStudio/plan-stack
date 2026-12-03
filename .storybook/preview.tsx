@@ -4,25 +4,24 @@ import React from 'react'
 
 import '@/app/styles/global.scss'
 
-import { type TodayRepository, createEmptyTodayData } from '@/entities/today/model'
-
+import { type LocalRepository, createEmptyLocalData } from '@/shared/api/local-store'
 import { SpriteInjector } from '@/shared/ui/SpriteInjector'
 
-const todayData = createEmptyTodayData()
+const localData = createEmptyLocalData()
 
 ;(
     window as unknown as Window & {
         desktopApi: {
-            getToday: TodayRepository['read']
-            changeToday: TodayRepository['write']
-            deleteToday: TodayRepository['remove']
-            onTodayChanged: TodayRepository['subscribe']
+            getLocalData: LocalRepository['read']
+            changeLocalData: LocalRepository['write']
+            deleteLocalData: LocalRepository['remove']
+            onLocalChanged: LocalRepository['subscribe']
         }
     }
 ).desktopApi = {
-    getToday: async () => ({ data: todayData, syncStatus: 'local' }),
-    changeToday: async ({ collection, record }) => {
-        const records = todayData[collection] as unknown as Array<
+    getLocalData: async () => ({ data: localData, syncStatus: 'local' }),
+    changeLocalData: async ({ collection, record }) => {
+        const records = localData[collection] as unknown as Array<
             Record<string, unknown> & { id: string }
         >
         const index = records.findIndex((item) => item.id === record.id)
@@ -33,10 +32,10 @@ const todayData = createEmptyTodayData()
         }
         if (index >= 0) records[index] = next
         else records.push(next)
-        return { data: structuredClone(todayData), syncStatus: 'local' }
+        return { data: structuredClone(localData), syncStatus: 'local' }
     },
-    deleteToday: async () => ({ data: todayData, syncStatus: 'local' }),
-    onTodayChanged: () => () => {}
+    deleteLocalData: async () => ({ data: localData, syncStatus: 'local' }),
+    onLocalChanged: () => () => {}
 }
 
 const preview: Preview = {

@@ -1,0 +1,1 @@
+export { GoalsPageProcess } from './GoalsPageProcess'

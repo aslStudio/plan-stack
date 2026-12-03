@@ -1,22 +1,22 @@
 import { contextBridge, ipcRenderer } from 'electron'
 
 import type {
-    TodayChange,
-    TodayCollection,
-    TodaySnapshot
-} from '../renderer/src/entities/today/model'
+    LocalChange,
+    LocalCollection,
+    LocalSnapshot
+} from '../renderer/src/shared/api/local-store/model'
 
 const desktopApi = {
-    getToday: (): Promise<TodaySnapshot> => ipcRenderer.invoke('today:get'),
-    changeToday: (change: TodayChange): Promise<TodaySnapshot> =>
-        ipcRenderer.invoke('today:change', change),
-    deleteToday: (collection: TodayCollection, id: string): Promise<TodaySnapshot> =>
-        ipcRenderer.invoke('today:delete', collection, id),
-    onTodayChanged: (listener: (snapshot: TodaySnapshot) => void): (() => void) => {
-        const handler = (_event: Electron.IpcRendererEvent, snapshot: TodaySnapshot): void =>
+    getLocalData: (): Promise<LocalSnapshot> => ipcRenderer.invoke('local:get'),
+    changeLocalData: (change: LocalChange): Promise<LocalSnapshot> =>
+        ipcRenderer.invoke('local:change', change),
+    deleteLocalData: (collection: LocalCollection, id: string): Promise<LocalSnapshot> =>
+        ipcRenderer.invoke('local:delete', collection, id),
+    onLocalChanged: (listener: (snapshot: LocalSnapshot) => void): (() => void) => {
+        const handler = (_event: Electron.IpcRendererEvent, snapshot: LocalSnapshot): void =>
             listener(snapshot)
-        ipcRenderer.on('today:changed', handler)
-        return () => ipcRenderer.removeListener('today:changed', handler)
+        ipcRenderer.on('local:changed', handler)
+        return () => ipcRenderer.removeListener('local:changed', handler)
     }
 }
 

@@ -1,8 +1,15 @@
 import clsx from 'clsx'
 import React from 'react'
 
-import { dateKey, useTodayContext } from '@/entities/today'
+import { useWorkspaceControls } from '@/features/workspace-controls'
 
+import {
+    useHabitCompletionsQuery,
+    useHabitsQuery,
+    useUpsertHabitCompletionMutation
+} from '@/entities/habit'
+
+import { dateKey } from '@/shared/lib/date'
 import { Checkbox } from '@/shared/ui/Checkbox'
 import { Icon } from '@/shared/ui/Icon'
 import { TheText } from '@/shared/ui/TheText'
@@ -11,7 +18,10 @@ import { Button } from '@/shared/ui/buttons'
 import styles from './HabitsSection.module.scss'
 
 export const HabitsSection: React.FC = () => {
-    const { habits, data, change, openEditor } = useTodayContext()
+    const habits = useHabitsQuery()
+    const completions = useHabitCompletionsQuery()
+    const mutation = useUpsertHabitCompletionMutation()
+    const { openEditor, setError } = useWorkspaceControls()
 
     return (
         <section className={styles.habits}>
@@ -20,18 +30,15 @@ export const HabitsSection: React.FC = () => {
                     Привычки
                 </TheText>
                 <TheText size="caption" color="muted">
-                    {
-                        habits.filter((habit) =>
-                            data?.habitCompletions.some(
-                                (entry) =>
-                                    !entry.deletedAt &&
-                                    entry.habitId === habit.id &&
-                                    entry.date === dateKey() &&
-                                    entry.completed
-                            )
-                        ).length
-                    }{' '}
-                    из {habits.length}
+                    {habits.data?.filter((habit) =>
+                        completions.data?.some(
+                            (entry) =>
+                                entry.habitId === habit.id &&
+                                entry.date === dateKey() &&
+                                entry.completed
+                        )
+                    ).length ?? 0}{' '}
+                    из {habits.data?.length ?? 0}
                 </TheText>
             </div>
             <div className={styles['week-labels']}>
@@ -43,13 +50,10 @@ export const HabitsSection: React.FC = () => {
                     </TheText>
                 ))}
             </div>
-            {habits.map((habit) => {
-                const doneToday = data?.habitCompletions.some(
+            {habits.data?.map((habit) => {
+                const doneToday = completions.data?.some(
                     (entry) =>
-                        !entry.deletedAt &&
-                        entry.habitId === habit.id &&
-                        entry.date === dateKey() &&
-                        entry.completed
+                        entry.habitId === habit.id && entry.date === dateKey() && entry.completed
                 )
                 return (
                     <div className={styles['habit-row']} key={habit.id}>
@@ -61,9 +65,8 @@ export const HabitsSection: React.FC = () => {
                                 <i
                                     key={index}
                                     className={clsx(
-                                        data?.habitCompletions.some(
+                                        completions.data?.some(
                                             (entry) =>
-                                                !entry.deletedAt &&
                                                 entry.habitId === habit.id &&
                                                 entry.date === dateKey(index - 6) &&
                                                 entry.completed
@@ -76,19 +79,21 @@ export const HabitsSection: React.FC = () => {
                             size={20}
                             checked={Boolean(doneToday)}
                             onChange={(completed) =>
-                                void change('habitCompletions', {
-                                    id: `${habit.id}:${dateKey()}`,
-                                    habitId: habit.id,
-                                    date: dateKey(),
-                                    completed
-                                })
+                                void mutation
+                                    .mutateAsync({
+                                        id: `${habit.id}:${dateKey()}`,
+                                        habitId: habit.id,
+                                        date: dateKey(),
+                                        completed
+                                    })
+                                    .catch(() => setError('Не удалось сохранить привычку'))
                             }
                             aria-label={`${doneToday ? 'Отменить' : 'Отметить'} привычку ${habit.title}`}
                         />
                     </div>
                 )
             })}
-            {habits.length === 0 && (
+            {habits.data?.length === 0 && (
                 <TheText as="p" size="caption" color="muted" className={styles.empty}>
                     Добавьте первую привычку.
                 </TheText>

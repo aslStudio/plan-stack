@@ -1,0 +1,1 @@
+export { GoalsRoutes } from './routes'

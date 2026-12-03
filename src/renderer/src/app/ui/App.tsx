@@ -2,14 +2,14 @@ import '@fontsource-variable/inter/wght.css'
 import React from 'react'
 import { HashRouter, Navigate, Route, Routes } from 'react-router'
 
+import { BacklogRoutes } from '@/processes/backlog'
+import { CalendarRoutes } from '@/processes/calendar'
+import { GoalsRoutes } from '@/processes/goals'
 import { HomeRoutes } from '@/processes/home'
 
-import { BacklogPage } from '@/pages/backlog'
-import { CalendarPage } from '@/pages/calendar'
-import { GoalsPage } from '@/pages/goals'
+import { WorkspaceControlsProvider } from '@/features/workspace-controls'
 
-import { TodayWorkspaceProvider } from '@/entities/today'
-
+import { LocalDataProvider } from '@/shared/query'
 import { SpriteInjector } from '@/shared/ui/SpriteInjector'
 
 import '../styles/global.scss'
@@ -20,18 +20,20 @@ export const App: React.FC = () => (
     <>
         <SpriteInjector />
         <HashRouter>
-            <TodayWorkspaceProvider>
-                <Routes>
-                    <Route element={<AppLayout />}>
-                        <Route index element={<Navigate to="/today" replace />} />
-                        <Route path="today/*" element={<HomeRoutes />} />
-                        <Route path="backlog" element={<BacklogPage />} />
-                        <Route path="goals" element={<GoalsPage />} />
-                        <Route path="calendar" element={<CalendarPage />} />
-                        <Route path="*" element={<Navigate to="/today" replace />} />
-                    </Route>
-                </Routes>
-            </TodayWorkspaceProvider>
+            <LocalDataProvider>
+                <WorkspaceControlsProvider>
+                    <Routes>
+                        <Route element={<AppLayout />}>
+                            <Route index element={<Navigate to="/today" replace />} />
+                            <Route path="today/*" element={<HomeRoutes />} />
+                            <Route path="backlog/*" element={<BacklogRoutes />} />
+                            <Route path="goals/*" element={<GoalsRoutes />} />
+                            <Route path="calendar/*" element={<CalendarRoutes />} />
+                            <Route path="*" element={<Navigate to="/today" replace />} />
+                        </Route>
+                    </Routes>
+                </WorkspaceControlsProvider>
+            </LocalDataProvider>
         </HashRouter>
     </>
 )

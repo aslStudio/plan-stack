@@ -1,7 +1,11 @@
 import clsx from 'clsx'
 import React from 'react'
 
-import { useTodayContext } from '@/entities/today'
+import { useWorkspaceControls } from '@/features/workspace-controls'
+
+import { useGoalsQuery, useUpsertGoalMutation } from '@/entities/goal'
+import { useGroupsQuery } from '@/entities/group'
+import { useTasksQuery } from '@/entities/task'
 
 import { Dot } from '@/shared/ui/Dot'
 import { Icon } from '@/shared/ui/Icon'
@@ -11,7 +15,11 @@ import { Button } from '@/shared/ui/buttons'
 import styles from './GoalsSection.module.scss'
 
 export const GoalsSection: React.FC = () => {
-    const { goals, tasks, groupFor, change, openEditor } = useTodayContext()
+    const goals = useGoalsQuery()
+    const groups = useGroupsQuery()
+    const tasks = useTasksQuery()
+    const mutation = useUpsertGoalMutation()
+    const { openEditor, setError } = useWorkspaceControls()
 
     return (
         <section id="goals" className={styles.goals}>
@@ -24,10 +32,10 @@ export const GoalsSection: React.FC = () => {
                 </TheText>
             </div>
             <div className={styles['goal-strip']}>
-                {goals.map((goal) => {
-                    const linked = tasks.filter((task) => task.goalId === goal.id)
+                {goals.data?.map((goal) => {
+                    const linked = tasks.data?.filter((task) => task.goalId === goal.id) ?? []
                     const done = linked.filter((task) => task.status === 'done').length
-                    const group = groupFor(goal.groupId)
+                    const group = groups.data?.find((item) => item.id === goal.groupId)
                     return (
                         <article
                             className={clsx(
@@ -49,10 +57,9 @@ export const GoalsSection: React.FC = () => {
                                     view="ghost"
                                     size={28}
                                     onClick={() =>
-                                        void change('goals', {
-                                            id: goal.id,
-                                            pinned: !goal.pinned
-                                        })
+                                        void mutation
+                                            .mutateAsync({ id: goal.id, pinned: !goal.pinned })
+                                            .catch(() => setError('Не удалось сохранить цель'))
                                     }
                                     aria-label={goal.pinned ? 'Открепить цель' : 'Закрепить цель'}
                                 >

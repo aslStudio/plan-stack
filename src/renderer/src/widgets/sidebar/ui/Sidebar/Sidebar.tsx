@@ -1,9 +1,14 @@
 import clsx from 'clsx'
-import React from 'react'
-import { NavLink, useNavigate } from 'react-router'
+import React, { useEffect, useRef } from 'react'
+import { NavLink, useLocation, useNavigate } from 'react-router'
 
-import { useTodayContext } from '@/entities/today'
+import { useWorkspaceControls } from '@/features/workspace-controls'
 
+import { useGroupsQuery } from '@/entities/group'
+import { useTasksQuery } from '@/entities/task'
+
+import { dateKey } from '@/shared/lib/date'
+import { useLocalSnapshotQuery } from '@/shared/query'
 import { Dot } from '@/shared/ui/Dot'
 import { Icon } from '@/shared/ui/Icon'
 import { Input } from '@/shared/ui/Input'
@@ -14,18 +19,36 @@ import styles from './Sidebar.module.scss'
 
 export const Sidebar: React.FC = () => {
     const navigate = useNavigate()
-    const {
-        searchRef,
-        search,
-        setSearch,
-        selectedGroup,
-        setSelectedGroup,
-        groups,
-        dayTasks,
-        backlog,
-        snapshot,
-        openEditor
-    } = useTodayContext()
+    const location = useLocation()
+    const searchRef = useRef<HTMLInputElement>(null)
+    const { openEditor } = useWorkspaceControls()
+    const params = new URLSearchParams(location.search)
+    const search = params.get('search') ?? ''
+    const selectedGroup = params.get('group') ?? ''
+    const groups = useGroupsQuery()
+    const tasks = useTasksQuery()
+    const snapshot = useLocalSnapshotQuery()
+    const dayTasks = tasks.data?.filter((task) => task.scheduledDate === dateKey()) ?? []
+    const backlog = tasks.data?.filter((task) => !task.scheduledDate) ?? []
+
+    useEffect(() => {
+        const onKeyDown = (event: KeyboardEvent): void => {
+            if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+                event.preventDefault()
+                searchRef.current?.focus()
+            }
+        }
+        window.addEventListener('keydown', onKeyDown)
+        return () => window.removeEventListener('keydown', onKeyDown)
+    }, [])
+
+    function updateFilter(key: 'search' | 'group', value: string): void {
+        const next = new URLSearchParams(location.pathname === '/today' ? location.search : '')
+        if (value) next.set(key, value)
+        else next.delete(key)
+        const query = next.toString()
+        navigate(`/today${query ? `?${query}` : ''}`, { replace: true })
+    }
 
     return (
         <aside className={clsx(styles.panel, styles.sidebar)}>
@@ -48,13 +71,12 @@ export const Sidebar: React.FC = () => {
                 placeholder="Поиск задач"
                 aria-label="Поиск задач"
                 value={search}
-                onChange={(event) => setSearch(event.target.value)}
+                onChange={(event) => updateFilter('search', event.target.value)}
             />
             <nav className={styles.navigation} aria-label="Разделы">
                 <NavLink
                     to="/today"
                     className={({ isActive }) => clsx(isActive && styles['active-nav'])}
-                    onClick={() => setSelectedGroup('')}
                 >
                     <Icon name="today" size={17} />
                     <TheText>Сегодня</TheText>
@@ -101,13 +123,12 @@ export const Sidebar: React.FC = () => {
                 </Button>
             </div>
             <div className={styles['group-list']}>
-                {groups.map((group) => (
+                {groups.data?.map((group) => (
                     <button
                         key={group.id}
                         className={clsx(selectedGroup === group.id && styles['selected-group'])}
                         onClick={() => {
-                            setSelectedGroup(selectedGroup === group.id ? '' : group.id)
-                            navigate('/today')
+                            updateFilter('group', selectedGroup === group.id ? '' : group.id)
                         }}
                     >
                         <Dot size={10} color={group.color} />
@@ -120,10 +141,10 @@ export const Sidebar: React.FC = () => {
             </div>
             <div className={styles['sidebar-bottom']}>
                 <TheText as="span" size="caption" className={styles.sync}>
-                    <i className={clsx(snapshot?.syncStatus === 'synced' && styles.synced)} />
-                    {snapshot?.syncStatus === 'synced'
+                    <i className={clsx(snapshot.data?.syncStatus === 'synced' && styles.synced)} />
+                    {snapshot.data?.syncStatus === 'synced'
                         ? 'iCloud синхронизирован'
-                        : snapshot?.syncStatus === 'local'
+                        : snapshot.data?.syncStatus === 'local'
                           ? 'Локальное хранение'
                           : 'iCloud не подключён'}
                 </TheText>

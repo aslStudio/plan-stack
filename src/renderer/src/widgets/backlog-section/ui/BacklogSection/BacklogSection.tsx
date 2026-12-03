@@ -1,8 +1,13 @@
 import clsx from 'clsx'
 import React from 'react'
 
-import { dateKey, useTodayContext } from '@/entities/today'
+import { useWorkspaceControls } from '@/features/workspace-controls'
 
+import { useGroupsQuery } from '@/entities/group'
+import { usePreferencesQuery, useUpsertPreferencesMutation } from '@/entities/preference'
+import { useTasksQuery, useUpsertTaskMutation } from '@/entities/task'
+
+import { dateKey } from '@/shared/lib/date'
 import { Chip } from '@/shared/ui/Chip'
 import { Dot } from '@/shared/ui/Dot'
 import { Icon } from '@/shared/ui/Icon'
@@ -14,19 +19,29 @@ import { Button } from '@/shared/ui/buttons'
 import styles from './BacklogSection.module.scss'
 
 export const BacklogSection: React.FC = () => {
-    const {
-        backlog,
-        groups,
-        preferences,
-        updatePreferences,
-        groupFor,
-        change,
-        openEditor,
-        setScheduledDate
-    } = useTodayContext()
+    const tasks = useTasksQuery()
+    const groups = useGroupsQuery()
+    const preferences = usePreferencesQuery()
+    const taskMutation = useUpsertTaskMutation()
+    const preferenceMutation = useUpsertPreferencesMutation()
+    const { openEditor, setScheduledDate, setError } = useWorkspaceControls()
+    const backlog = tasks.data?.filter((task) => !task.scheduledDate) ?? []
     const visible = backlog.filter(
-        (task) => !preferences?.backlogGroupId || task.groupId === preferences.backlogGroupId
+        (task) =>
+            !preferences.data?.[0]?.backlogGroupId ||
+            task.groupId === preferences.data[0].backlogGroupId
     )
+
+    function updatePreferences(backlogGroupId?: string): void {
+        void preferenceMutation
+            .mutateAsync({
+                id: preferences.data?.[0]?.id ?? 'today-preferences',
+                view: preferences.data?.[0]?.view ?? 'list',
+                grouping: preferences.data?.[0]?.grouping ?? 'status',
+                backlogGroupId
+            })
+            .catch(() => setError('Не удалось сохранить фильтр'))
+    }
 
     return (
         <section id="backlog" className={clsx(styles.panel, styles.backlog)}>
@@ -40,17 +55,17 @@ export const BacklogSection: React.FC = () => {
                 <div className={styles['backlog-filters']}>
                     <Chip
                         view="filter"
-                        isSelected={!preferences?.backlogGroupId}
-                        onClick={() => updatePreferences({ backlogGroupId: undefined })}
+                        isSelected={!preferences.data?.[0]?.backlogGroupId}
+                        onClick={() => updatePreferences()}
                     >
                         Все
                     </Chip>
-                    {groups.map((group) => (
+                    {groups.data?.map((group) => (
                         <Chip
                             key={group.id}
                             view="filter"
-                            isSelected={preferences?.backlogGroupId === group.id}
-                            onClick={() => updatePreferences({ backlogGroupId: group.id })}
+                            isSelected={preferences.data?.[0]?.backlogGroupId === group.id}
+                            onClick={() => updatePreferences(group.id)}
                         >
                             {group.name}
                         </Chip>
@@ -58,16 +73,18 @@ export const BacklogSection: React.FC = () => {
                 </div>
             </div>
             {visible.slice(0, 6).map((task) => {
-                const group = groupFor(task.groupId)
+                const group = groups.data?.find((item) => item.id === task.groupId)
                 return (
                     <div className={styles['backlog-row']} key={task.id}>
                         <StatusCheck
                             status={task.status === 'done' ? 'done' : 'backlog'}
                             onChange={(status) =>
-                                void change('tasks', {
-                                    id: task.id,
-                                    status: status === 'done' ? 'done' : 'todo'
-                                })
+                                void taskMutation
+                                    .mutateAsync({
+                                        id: task.id,
+                                        status: status === 'done' ? 'done' : 'todo'
+                                    })
+                                    .catch(() => setError('Не удалось сохранить задачу'))
                             }
                         />
                         <TheText size="body-medium" numberOfLines={1}>
@@ -91,7 +108,9 @@ export const BacklogSection: React.FC = () => {
                             view="soft"
                             size={28}
                             onClick={() =>
-                                void change('tasks', { id: task.id, scheduledDate: dateKey() })
+                                void taskMutation
+                                    .mutateAsync({ id: task.id, scheduledDate: dateKey() })
+                                    .catch(() => setError('Не удалось сохранить задачу'))
                             }
                         >
                             <Icon name="arrow-up" size={14} /> На сегодня

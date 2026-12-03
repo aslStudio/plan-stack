@@ -3,18 +3,18 @@ import { randomUUID } from 'node:crypto'
 import { promises as fs } from 'node:fs'
 import { join } from 'node:path'
 
+import { type TaskGroup, normalizeGroupColor } from '../renderer/src/entities/group/model'
 import {
-    type RecordBase,
+    type LocalChange,
+    type LocalCollection,
+    type LocalData,
+    type LocalSnapshot,
     type SyncStatus,
-    type TodayChange,
-    type TodayCollection,
-    type TodayData,
-    type TodaySnapshot,
-    createEmptyTodayData,
-    normalizeGroupColor
-} from '../renderer/src/entities/today/model'
+    createEmptyLocalData
+} from '../renderer/src/shared/api/local-store/model'
+import { type RecordBase } from '../renderer/src/shared/lib/record'
 
-const collections: TodayCollection[] = [
+const collections: LocalCollection[] = [
     'groups',
     'goals',
     'tasks',
@@ -26,7 +26,7 @@ const collections: TodayCollection[] = [
 
 const localFile = (): string => join(app.getPath('userData'), 'today-v1.json')
 
-let data = createEmptyTodayData()
+let data = createEmptyLocalData()
 let syncStatus: SyncStatus = process.platform === 'darwin' ? 'unavailable' : 'local'
 let writeQueue = Promise.resolve()
 
@@ -39,23 +39,23 @@ function isRecord(value: unknown): value is RecordBase {
     )
 }
 
-function parseData(value: unknown): TodayData {
-    if (typeof value !== 'object' || value === null || (value as TodayData).schemaVersion !== 1) {
-        throw new Error('Unsupported Today data format')
+function parseData(value: unknown): LocalData {
+    if (typeof value !== 'object' || value === null || (value as LocalData).schemaVersion !== 1) {
+        throw new Error('Unsupported local data format')
     }
 
-    const source = value as TodayData
-    const result = createEmptyTodayData()
+    const source = value as LocalData
+    const result = createEmptyLocalData()
 
     for (const collection of collections) {
         const records = source[collection]
         if (!Array.isArray(records) || !records.every(isRecord)) {
-            throw new Error(`Invalid Today collection: ${collection}`)
+            throw new Error(`Invalid local collection: ${collection}`)
         }
         ;(result[collection] as RecordBase[]) = records
     }
 
-    result.groups = result.groups.map((group) => ({
+    result.groups = (result.groups as TaskGroup[]).map((group) => ({
         ...group,
         color: normalizeGroupColor(group.color)
     }))
@@ -64,9 +64,9 @@ function parseData(value: unknown): TodayData {
 }
 
 function emit(): void {
-    const snapshot = getTodaySnapshot()
+    const snapshot = getLocalSnapshot()
     for (const window of BrowserWindow.getAllWindows()) {
-        window.webContents.send('today:changed', snapshot)
+        window.webContents.send('local:changed', snapshot)
     }
 }
 
@@ -78,7 +78,7 @@ async function save(): Promise<void> {
     await fs.rename(temporaryFile, file)
 }
 
-export async function initializeTodayStore(): Promise<void> {
+export async function initializeLocalStore(): Promise<void> {
     try {
         data = parseData(JSON.parse(await fs.readFile(localFile(), 'utf8')))
     } catch (error) {
@@ -86,16 +86,16 @@ export async function initializeTodayStore(): Promise<void> {
     }
 }
 
-export function getTodaySnapshot(): TodaySnapshot {
+export function getLocalSnapshot(): LocalSnapshot {
     return { data: structuredClone(data), syncStatus }
 }
 
-export function setTodaySyncStatus(status: SyncStatus): void {
+export function setLocalSyncStatus(status: SyncStatus): void {
     syncStatus = status
     emit()
 }
 
-export function mergeTodayData(remote: TodayData): Promise<TodaySnapshot> {
+export function mergeLocalData(remote: LocalData): Promise<LocalSnapshot> {
     writeQueue = writeQueue
         .catch(() => undefined)
         .then(async () => {
@@ -130,10 +130,10 @@ export function mergeTodayData(remote: TodayData): Promise<TodaySnapshot> {
             }
         })
 
-    return writeQueue.then(getTodaySnapshot)
+    return writeQueue.then(getLocalSnapshot)
 }
 
-export function changeTodayRecord(change: TodayChange): Promise<TodaySnapshot> {
+export function changeLocalRecord(change: LocalChange): Promise<LocalSnapshot> {
     writeQueue = writeQueue
         .catch(() => undefined)
         .then(async () => {
@@ -142,7 +142,7 @@ export function changeTodayRecord(change: TodayChange): Promise<TodaySnapshot> {
                 !collections.includes(collection) ||
                 !isRecord({ ...record, updatedAt: new Date().toISOString() })
             ) {
-                throw new Error('Invalid Today change')
+                throw new Error('Invalid local change')
             }
 
             const previous = structuredClone(data)
@@ -163,14 +163,14 @@ export function changeTodayRecord(change: TodayChange): Promise<TodaySnapshot> {
             }
         })
 
-    return writeQueue.then(getTodaySnapshot)
+    return writeQueue.then(getLocalSnapshot)
 }
 
-export function deleteTodayRecord(collection: TodayCollection, id: string): Promise<TodaySnapshot> {
+export function deleteLocalRecord(collection: LocalCollection, id: string): Promise<LocalSnapshot> {
     writeQueue = writeQueue
         .catch(() => undefined)
         .then(async () => {
-            if (!collections.includes(collection)) throw new Error('Invalid Today collection')
+            if (!collections.includes(collection)) throw new Error('Invalid local collection')
 
             const record = (data[collection] as RecordBase[]).find((item) => item.id === id)
             if (!record) return
@@ -187,5 +187,5 @@ export function deleteTodayRecord(collection: TodayCollection, id: string): Prom
             }
         })
 
-    return writeQueue.then(getTodaySnapshot)
+    return writeQueue.then(getLocalSnapshot)
 }

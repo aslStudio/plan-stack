@@ -1,8 +1,11 @@
 import clsx from 'clsx'
 import React from 'react'
 
-import type { TaskPriority } from '@/entities/today'
-import { palette, useTodayContext } from '@/entities/today'
+import { useEditorActions, useWorkspaceControls } from '@/features/workspace-controls'
+
+import { useGoalsQuery } from '@/entities/goal'
+import { groupColors, useGroupsQuery } from '@/entities/group'
+import type { TaskPriority } from '@/entities/task'
 
 import { Chip } from '@/shared/ui/Chip'
 import { Icon } from '@/shared/ui/Icon'
@@ -25,21 +28,20 @@ const priorityOptions: {
 ]
 
 export const EditorModal: React.FC = () => {
+    const { create, createGroup } = useEditorActions()
+    const groups = useGroupsQuery()
+    const goals = useGoalsQuery()
     const {
         editor,
         setEditor,
-        create,
-        createGroup,
         title,
         setTitle,
         description,
         setDescription,
         groupId,
         setGroupId,
-        groups,
         goalId,
         setGoalId,
-        goals,
         targetCount,
         setTargetCount,
         priority,
@@ -54,7 +56,7 @@ export const EditorModal: React.FC = () => {
         setCalendarEnabled,
         color,
         setColor
-    } = useTodayContext()
+    } = useWorkspaceControls()
 
     if (!editor) return null
 
@@ -81,7 +83,7 @@ export const EditorModal: React.FC = () => {
                 onKeyDown={(event) => {
                     if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') {
                         event.preventDefault()
-                        create()
+                        void create()
                     }
                 }}
             >
@@ -122,12 +124,14 @@ export const EditorModal: React.FC = () => {
                             Группа
                         </TheText>
                         <Select
-                            data={groups.map((group) => ({
-                                id: group.id,
-                                text: group.name,
-                                color: group.color,
-                                count: 0
-                            }))}
+                            data={
+                                groups.data?.map((group) => ({
+                                    id: group.id,
+                                    text: group.name,
+                                    color: group.color,
+                                    count: 0
+                                })) ?? []
+                            }
                             value={groupId || null}
                             onChange={(value) => setGroupId(value === null ? '' : String(value))}
                             onCreate={createGroup}
@@ -141,7 +145,9 @@ export const EditorModal: React.FC = () => {
                             Цель
                         </TheText>
                         <Select
-                            data={goals.map((goal) => ({ id: goal.id, text: goal.title }))}
+                            data={
+                                goals.data?.map((goal) => ({ id: goal.id, text: goal.title })) ?? []
+                            }
                             value={goalId || null}
                             onChange={(value) => setGoalId(value === null ? '' : String(value))}
                             placeholder="Без цели"
@@ -237,7 +243,7 @@ export const EditorModal: React.FC = () => {
                             Цвет
                         </TheText>
                         <div className={styles['color-choices']}>
-                            {palette.map((choice) => (
+                            {groupColors.map((choice) => (
                                 <button
                                     type="button"
                                     key={choice}
@@ -255,7 +261,7 @@ export const EditorModal: React.FC = () => {
                     <Button view="secondary" onClick={() => setEditor(null)}>
                         Отмена
                     </Button>
-                    <Button view="primary" onClick={create}>
+                    <Button view="primary" onClick={() => void create()}>
                         Создать
                     </Button>
                 </div>

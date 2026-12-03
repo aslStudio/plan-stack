@@ -16,11 +16,6 @@
     padding: 18px 18px 28px;
 }
 
-.focused-skeleton {
-    display: grid;
-    gap: 16px;
-}
-
 .error {
     position: fixed;
     right: 20px;
@@ -35,41 +30,6 @@
 .loading {
     padding: 30px;
     color: var(--muted);
-}
-
-.skeleton-layer {
-    width: 100%;
-}
-
-.skeleton-exit {
-    position: absolute;
-    z-index: 1;
-    inset: 0;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 300ms ease;
-}
-
-.loaded-layer {
-    animation: content-enter 300ms ease both;
-}
-
-@keyframes content-enter {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .skeleton-exit {
-        transition: none;
-    }
-    .loaded-layer {
-        animation: none;
-    }
 }
 
 @media (max-width: 760px) {

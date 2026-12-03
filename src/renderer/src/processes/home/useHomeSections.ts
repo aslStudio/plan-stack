@@ -1,7 +1,18 @@
 import React from 'react'
 
-import { useTodayContext } from '@/entities/today'
-import type { TaskStatus } from '@/entities/today'
+import type { TaskGroup } from '@/entities/group'
+import type { TodayGrouping, TodayView } from '@/entities/preference'
+import type { Task, TaskStatus } from '@/entities/task'
+
+type Params = {
+    grouping: TodayGrouping
+    groups: TaskGroup[]
+    dayTasks: Task[]
+    selectedGroup: string
+    search: string
+    view: TodayView
+    onChangeTask: (id: string, patch: Partial<Task>) => void
+}
 
 const statuses: TaskStatus[] = ['in-progress', 'todo', 'done']
 const statusNames: Record<TaskStatus, string> = {
@@ -10,9 +21,15 @@ const statusNames: Record<TaskStatus, string> = {
     done: 'Готово'
 }
 
-export function useHomeSections() {
-    const { grouping, groups, dayTasks, selectedGroup, search, view, tasks, change } =
-        useTodayContext()
+export function useHomeSections({
+    grouping,
+    groups,
+    dayTasks,
+    selectedGroup,
+    search,
+    view,
+    onChangeTask
+}: Params) {
     const visibleTasks = dayTasks.filter(
         (task) =>
             (!selectedGroup || task.groupId === selectedGroup) &&
@@ -50,12 +67,12 @@ export function useHomeSections() {
     function dropTask(event: React.DragEvent, id: string): void {
         event.preventDefault()
         const taskId = event.dataTransfer.getData('text/plain')
-        if (tasks.some((task) => task.id === taskId)) {
-            void change(
-                'tasks',
+        if (dayTasks.some((task) => task.id === taskId)) {
+            onChangeTask(
+                taskId,
                 grouping === 'status'
-                    ? { id: taskId, status: id as TaskStatus }
-                    : { id: taskId, groupId: id === 'ungrouped' ? undefined : id }
+                    ? { status: id as TaskStatus }
+                    : { groupId: id === 'ungrouped' ? undefined : id }
             )
         }
     }

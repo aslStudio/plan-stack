@@ -1,6 +1,7 @@
 import type React from 'react'
 
-import type { Task, TodayGrouping, TodayView } from '@/entities/today'
+import type { TodayGrouping, TodayView } from '@/entities/preference'
+import type { Task } from '@/entities/task'
 
 export type HomeTaskSection = {
     id: string

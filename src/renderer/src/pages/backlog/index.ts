@@ -1,1 +1,2 @@
-export { BacklogPage } from './ui'
+export { BacklogPage, BacklogPageSkeleton } from './ui'
+export type { BacklogPageProps } from './model'

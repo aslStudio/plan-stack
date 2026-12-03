@@ -2,11 +2,11 @@ import { BrowserWindow, app, ipcMain, shell } from 'electron'
 import { join } from 'node:path'
 
 import {
-    changeTodayRecord,
-    deleteTodayRecord,
-    getTodaySnapshot,
-    initializeTodayStore
-} from './today-store'
+    changeLocalRecord,
+    deleteLocalRecord,
+    getLocalSnapshot,
+    initializeLocalStore
+} from './local-store'
 
 function createWindow(): void {
     const window = new BrowserWindow({
@@ -36,10 +36,10 @@ function createWindow(): void {
 }
 
 app.whenReady().then(async () => {
-    await initializeTodayStore()
-    ipcMain.handle('today:get', getTodaySnapshot)
-    ipcMain.handle('today:change', (_event, change) => changeTodayRecord(change))
-    ipcMain.handle('today:delete', (_event, collection, id) => deleteTodayRecord(collection, id))
+    await initializeLocalStore()
+    ipcMain.handle('local:get', getLocalSnapshot)
+    ipcMain.handle('local:change', (_event, change) => changeLocalRecord(change))
+    ipcMain.handle('local:delete', (_event, collection, id) => deleteLocalRecord(collection, id))
     createWindow()
 
     app.on('activate', () => {
